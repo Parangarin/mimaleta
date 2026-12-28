@@ -3,96 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mi Maleta</title>
+<title>Mi Maleta - Organizá tu equipaje</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#f2f7f8;color:#183a45;font:16px system-ui}
-  header{background:#087e7a;color:white;padding:24px;text-align:center}
+  body{margin:0;background:#f2f7f8;color:#183a45;font:16px system-ui,-apple-system,sans-serif;line-height:1.45}
+  header{background:#087e7a;color:white;padding:24px 16px 20px;text-align:center}
+  header h1{margin:0 0 6px;font-size:28px}
+  .auth-bar{margin-top:14px;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,0.16);padding:8px 14px;border-radius:30px;font-size:13.5px}
+  .auth-bar button{background:white;color:#087e7a;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}
+  .auth-bar button.logout-btn{background:#ffe9e9;color:#8e2828}
   main{max-width:760px;margin:auto;padding:14px}
-  .card{background:white;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 14px #1232}
-  h2{font-size:19px;margin:0 0 12px}
-  label{display:block;margin:12px 0 4px;font-weight:650}
-  input,select,textarea{padding:11px;width:100%;border:1px solid #c9d8df;border-radius:9px;font:inherit}
-  button,.btn-link{border:0;background:#087e7a;color:white;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;font-weight:600;transition:transform 0.1s,box-shadow 0.2s}
+  .card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px rgba(18,50,60,0.08)}
+  .welcome-card{background:#e9f5f4;border:1px solid #c3e2e0}
+  .welcome-card h2{color:#065f5b;margin-bottom:8px}
+  .welcome-list{margin:8px 0 10px;padding-left:20px;font-size:14.5px;color:#1f4854}
+  .welcome-list li{margin-bottom:5px}
+  h2{font-size:19px;margin:0 0 12px;color:#0e3b43}
+  h3{font-size:16px;margin:16px 0 8px;color:#183a45}
+  label{display:block;margin:12px 0 4px;font-weight:650;font-size:14.5px}
+  input,select,textarea{padding:11px;width:100%;border:1px solid #c9d8df;border-radius:9px;font:inherit;background:white}
+  input:focus,select:focus,textarea:focus{outline:2px solid #087e7a;border-color:#087e7a}
+  button,.btn-link{border:0;background:#087e7a;color:white;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;font-weight:600;transition:opacity 0.15s,transform 0.1s}
   button:active,.btn-link:active{transform:scale(0.98)}
-  button:disabled{opacity:.4}
+  button:disabled{opacity:.4;cursor:not-allowed}
   .sub{background:#e3f1f0;color:#08645e}
   .danger{background:#ffe9e9;color:#8e2828}
+  .btn-generate{background:#087e7a;color:white;padding:12px 22px;font-size:16px;box-shadow:0 3px 8px rgba(8,126,122,0.28)}
+  .btn-blank{background:#e67e22;color:white;padding:12px 22px;font-size:16px;box-shadow:0 3px 8px rgba(230,126,34,0.25)}
+  .main-actions{margin-top:20px;padding-top:16px;border-top:1px solid #e5eeee;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chips button{background:#e3f1f0;color:#08645e}
-  .chips .on{background:#087e7a;color:white}
-  
-  /* Estilos destacados para los botones principales de acción */
-  .main-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px;padding-top:16px;border-top:1px solid #e5eeee}
-  .btn-generate{background:#0d9488;color:#ffffff;padding:12px 22px;font-size:15.5px;border-radius:11px;box-shadow:0 4px 10px rgba(13,148,136,0.28)}
-  .btn-generate:hover{background:#0f766e}
-  .btn-blank{background:#f59e0b;color:#ffffff;padding:12px 22px;font-size:15.5px;border-radius:11px;box-shadow:0 4px 10px rgba(245,158,11,0.28)}
-  .btn-blank:hover{background:#d97706}
-
-  .inline-panel{margin-top:12px;padding:12px;background:#f4f8f7;border:1px solid #d0e2df;border-radius:11px}
-  .inline-warn{margin-top:10px;padding:10px 12px;background:#fff8eb;border:1px solid #fcd34d;color:#92400e;border-radius:9px;font-size:13.5px}
-  .inline-confirm{margin-top:10px;padding:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:9px;font-size:13.5px}
-
+  .chips button{background:#e3f1f0;color:#08645e;font-weight:500}
+  .chips .on{background:#087e7a;color:white;font-weight:600}
   .row{display:flex;align-items:center;gap:7px;padding:10px 0;border-bottom:1px solid #e5eeee}
   .row span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
   .row button{padding:8px 10px}
   .qty{min-width:20px;text-align:center}
-  .muted{color:#657b81;font-size:13px}
+  .muted{color:#657b81;font-size:13.5px}
+  .alert-inline{padding:10px 12px;border-radius:8px;font-size:13.5px;margin-top:10px;font-weight:600}
+  .alert-warn{background:#fff4e5;color:#8a4b08;border:1px solid #ffd8a8}
+  .alert-ok{background:#e6fcf5;color:#08645e;border:1px solid #96f2d7}
+  .alert-err{background:#ffe9e9;color:#8e2828;border:1px solid #ffc9c9}
   .bar{height:10px;background:#e4eeee;border-radius:20px;overflow:hidden}
-  .bar div{height:100%;background:#13a48b}
-  .hide{display:none}
+  .bar div{height:100%;background:#13a48b;transition:width 0.25s}
+  .hide{display:none!important}
   details{margin-top:14px}
   summary{font-weight:700;cursor:pointer}
-  .intro-box{background:#ffffff;border-left:5px solid #087e7a}
-  .feature-list{margin:10px 0 12px;padding-left:20px;line-height:1.5;font-size:14.5px;color:#244854}
-  .feature-list li{margin-bottom:6px}
-  .intro-note{background:#eef6f6;padding:10px 12px;border-radius:10px;font-size:13.5px;color:#08645e;line-height:1.45;margin-top:10px}
   .support-box{text-align:center;background:#f9fcfc;border:1px solid #d5e7e6}
   .actions-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
-  @media(max-width:380px){.row{gap:4px}.row button{padding:7px}.btn-generate,.btn-blank{width:100%}}
+  .inline-panel{margin-top:12px;padding:12px;background:#f4f9f9;border:1px solid #cde3e1;border-radius:10px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{flex:1;background:#e3f1f0;color:#08645e}
+  .tabs button.active{background:#087e7a;color:white}
+  @media(max-width:420px){.row{gap:4px}.row button{padding:7px}.btn-generate,.btn-blank{width:100%}}
 </style>
 </head>
 <body>
 
-<header><h1>🧳 Mi Maleta</h1>Prepará tu equipaje con tranquilidad</header>
+<header>
+  <h1>🧳 Mi Maleta</h1>
+  <div>Prepará tu equipaje con tranquilidad</div>
+  <div class="auth-bar">
+    <span id="authStatus">👤 Modo Invitado (guardado en este dispositivo)</span>
+    <button type="button" id="btnToggleAuth">☁️ Sincronizar / Entrar</button>
+    <button type="button" id="btnLogout" class="logout-btn hide">Cerrar sesión</button>
+  </div>
+</header>
 
 <main>
-  <!-- TARJETA DE BIENVENIDA Y GUÍA RÁPIDA -->
-  <section class="card intro-box">
-    <h2>👋 ¿Qué es Mi Maleta y qué podés hacer aquí?</h2>
-    <p style="margin:0 0 8px;font-size:15px;line-height:1.45">
-      <strong>Mi Maleta</strong> es una herramienta gratuita diseñada para ayudarte a organizar todo lo que necesitás llevar antes de salir de casa, sin que se te olvide nada importante.
-    </p>
-    <ul class="feature-list">
-      <li><strong>Listas automáticas inteligentes:</strong> Elegí el motivo de tu salida (vacaciones, trabajo, hospital, mudanza o carpintería), indicá los días y actividades, y luego <strong>dá clic en el botón "Generar lista"</strong> para que la aplicación te muestre todas las sugerencias de artículos y cantidades calculadas para vos.</li>
-      <li><strong>Múltiples perfiles y listas:</strong> Creá listas separadas para vos, tu pareja o tus hijos desde un mismo lugar, o empezá una desde cero con el botón <strong>"Lista vacía"</strong>.</li>
-      <li><strong>Control en tiempo real:</strong> Ajustá cantidades, agregá artículos desde el catálogo o creá tus propios artículos personalizados y marcá cada cosa conforme la guardás.</li>
-    </ul>
-    <div class="intro-note">
-      💡 <strong>¿Tenés ideas o querés apoyar?</strong> Al final de la página encontrarás un botón para enviarnos tus <strong>sugerencias de mejora</strong> y otro para <strong>apoyar el proyecto</strong> si te resultó útil.
+  <!-- PANEL INTEGRADO DE LOGIN / REGISTRO -->
+  <section id="authCard" class="card hide" style="border:2px solid #087e7a">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0">☁️ Cuenta y sincronización en la nube</h2>
+      <button type="button" id="btnCloseAuth" class="sub" style="padding:6px 10px">✕</button>
     </div>
+    <p class="muted" style="margin-top:0">Creá una cuenta gratuita o iniciá sesión para guardar tus perfiles y listas en la nube y abrirlos desde cualquier celular o computadora.</p>
+    
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="active">Iniciar sesión</button>
+      <button type="button" id="tabRegister">Crear cuenta nueva</button>
+    </div>
+
+    <label for="authEmail">Correo electrónico</label>
+    <input type="email" id="authEmail" placeholder="tu@correo.com">
+    
+    <label for="authPass">Contraseña (mínimo 6 caracteres)</label>
+    <input type="password" id="authPass" placeholder="••••••••">
+
+    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button type="button" id="btnSubmitAuth">Entrar a mi cuenta</button>
+      <button type="button" id="btnResetPass" class="sub" style="font-size:13px">Olvidé mi contraseña</button>
+    </div>
+    <div id="authMsg" class="alert-inline hide"></div>
+  </section>
+
+  <!-- TARJETA DE BIENVENIDA Y GUÍA DE USO -->
+  <section class="card welcome-card">
+    <h2>👋 ¿Qué podés hacer en Mi Maleta?</h2>
+    <p style="margin:0 0 8px;font-size:14.5px">Esta herramienta gratuita te ayuda a organizar tu equipaje paso a paso para que no olvidés nada antes de salir:</p>
+    <ul class="welcome-list">
+      <li><strong>Listas automáticas inteligentes:</strong> Elegí el motivo (vacaciones, trabajo, hospital, mudanza o carpintería), los días y actividades, y presioná <strong>"Generar lista"</strong> para ver las sugerencias de artículos y cantidades calculadas.</li>
+      <li><strong>Perfiles y listas múltiples:</strong> Creá perfiles distintos (tuyos o de tu familia) y administrá varias listas al mismo tiempo.</li>
+      <li><strong>Control total:</strong> Ajustá cantidades, marcá lo que ya empacaste, buscá en el catálogo o agregá tus propios artículos.</li>
+      <li><strong>Guardado automático:</strong> Tus listas se guardan en este navegador, o podés iniciar sesión arriba para sincronizarlas entre varios dispositivos.</li>
+    </ul>
+    <p style="margin:0;font-size:13.5px;color:#08645e">💡 <em>Al final de la página encontrarás un botón para enviarnos <strong>sugerencias de mejora</strong> y otro por si deseás <strong>apoyar el proyecto</strong>.</em></p>
   </section>
 
   <section class="card">
     <h2>Crear lista</h2>
     <label>Perfil</label>
-    <div class="grid"><select id="profile"></select><button type="button" class="sub" id="newProfile">+ Perfil</button></div>
-    
-    <!-- PANEL INTEGRADO PARA CREAR PERFIL (COMPATIBLE CON GOOGLE SITES) -->
-    <div id="panelPerfil" class="inline-panel hide">
-      <label for="nombreNuevoPerfil" style="margin-top:0">Nombre del nuevo perfil</label>
-      <div class="grid">
-        <input id="nombreNuevoPerfil" placeholder="Ej: María, Viaje trabajo..." maxlength="40">
-        <div style="display:flex;gap:6px">
-          <button type="button" id="guardarPerfil" style="flex:1">Guardar</button>
-          <button type="button" id="cancelarPerfil" class="sub">✕</button>
-        </div>
-      </div>
-      <p id="errorPerfil" class="muted" style="color:#991b1b;margin:6px 0 0;font-weight:600"></p>
+    <div class="grid">
+      <select id="profile"></select>
+      <button type="button" class="sub" id="btnOpenProfile">+ Perfil</button>
     </div>
 
-    <label>Tipo</label>
+    <!-- CAJA INTEGRADA PARA NUEVO PERFIL -->
+    <div id="boxNewProfile" class="inline-panel hide">
+      <label for="inputProfileName" style="margin-top:0">Nombre del nuevo perfil</label>
+      <div class="grid">
+        <input id="inputProfileName" placeholder="Ej: Carlos, Mamá, Trabajo..." maxlength="40">
+        <div style="display:flex;gap:6px">
+          <button type="button" id="btnSaveProfile" style="flex:1">Guardar</button>
+          <button type="button" id="btnCancelProfile" class="sub">✕</button>
+        </div>
+      </div>
+      <div id="msgProfile" class="muted" style="margin-top:6px;color:#8e2828;font-weight:600"></div>
+    </div>
+
+    <label>Tipo de lista</label>
     <select id="type">
       <option value="vacaciones">🏖️ Vacaciones</option>
       <option value="trabajo">💼 Trabajo</option>
@@ -101,6 +140,7 @@
       <option value="personalizado">⚙️ Personalizado</option>
       <option value="carpintero">🪚 Carpintero experimental</option>
     </select>
+
     <div id="questions">
       <div class="grid">
         <div><label>Días fuera</label><input type="number" id="days" value="5" min="1" max="365"></div>
@@ -109,28 +149,28 @@
       <label>Actividades adicionales</label>
       <div id="extras" class="chips"></div>
     </div>
-    
-    <!-- BOTONES CENTRADOS, SEPARADOS Y CON COLORES DISTINTOS -->
+
     <div class="main-actions">
       <button type="button" id="create" class="btn-generate">✨ Generar lista</button>
       <button type="button" id="blank" class="btn-blank">📝 Lista vacía</button>
     </div>
-    
     <p id="notice" class="muted" aria-live="polite" style="text-align:center;margin-top:10px;font-weight:600;color:#087e7a"></p>
-    <div class="muted" style="text-align:center;margin-top:8px">Las cantidades son sugerencias. Vos tenés la última palabra.</div>
+    <div class="muted" style="text-align:center;margin-top:6px">Las cantidades son sugerencias. Vos tenés la última palabra.</div>
   </section>
 
   <section class="card">
     <h2>Mis listas</h2>
     <select id="lists"></select>
-    <p style="margin-bottom:0"><button type="button" id="removeList" class="danger">Eliminar lista actual</button></p>
-    
+    <div style="margin-top:10px">
+      <button type="button" id="removeList" class="danger">Eliminar lista actual</button>
+    </div>
+
     <!-- CONFIRMACIÓN INTEGRADA PARA ELIMINAR LISTA -->
-    <div id="confirmEliminar" class="inline-confirm hide">
-      <strong>¿Seguro que querés eliminar esta lista?</strong> Esta acción no se puede deshacer.
-      <div style="margin-top:8px;display:flex;gap:8px">
-        <button type="button" id="btnConfirmarEliminar" class="danger" style="border:1px solid #f87171">Sí, eliminar</button>
-        <button type="button" id="btnCancelarEliminar" class="sub">Cancelar</button>
+    <div id="boxConfirmDelete" class="inline-panel hide" style="background:#fff5f5;border-color:#ffc9c9">
+      <p style="margin:0 0 8px;font-weight:600;color:#8e2828;font-size:14px">¿Seguro que querés eliminar esta lista permanentemente?</p>
+      <div style="display:flex;gap:8px">
+        <button type="button" id="btnConfirmDelete" class="danger" style="background:#c92a2a;color:white">Sí, eliminar</button>
+        <button type="button" id="btnCancelDelete" class="sub">Cancelar</button>
       </div>
     </div>
   </section>
@@ -151,8 +191,8 @@
     <input id="search" placeholder="Buscar ropa, higiene, herramientas...">
     <div id="catalog" style="max-height:230px;overflow:auto"></div>
     <h3>Artículo propio</h3>
-    <div class="grid"><input id="custom" placeholder="Nombre" maxlength="60"><button type="button" id="addCustom">+ Agregar</button></div>
-    <div id="avisoCustom" class="inline-warn hide"></div>
+    <div class="grid"><input id="custom" placeholder="Nombre del artículo" maxlength="60"><button type="button" id="addCustom">+ Agregar</button></div>
+    <div id="customAlert" class="alert-inline alert-warn hide"></div>
     <p id="limit" class="muted"></p>
   </section>
 
@@ -176,314 +216,477 @@
     </div>
   </section>
 
-  <p class="muted" style="text-align:center">Versión web experimental. Guarda los datos en este navegador; no los sincroniza con otros dispositivos.</p>
+  <p class="muted" style="text-align:center">Mi Maleta · Organización de equipaje</p>
 </main>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
 // =========================================================================
 // 👇 AQUÍ PODÉS ACTUALIZAR TU ENLACE DE PAGO DE POKET CUANDO CADUQUE 👇
 const LINK_DONACION_POKET = "https://pagoconpoket.com/merchant/f054e6f8-ba39-4cc3-bf51-e3e4be434d00/link/a294fe61-42a3-41b8-ae51-c6ad68494b74";
 
-// 👇 ENLACE DE TU GOOGLE APPS SCRIPT (NO TOCAR SI YA FUNCIONA) 👇
+// 👇 ENLACE DE TU GOOGLE APPS SCRIPT PARA MÉTRICAS Y SUGERENCIAS 👇
 const URL_GOOGLE_SHEETS = "https://script.google.com/macros/s/AKfycbz2kBkL2bVEA2FR52oSLtHMkKNnB1QdjCLcZ2VwlxoxWioX9NwZWjyBG1RIpg_yK1fO/exec";
+
+// 👇 CONFIGURACIÓN DE TU PROYECTO FIREBASE 👇
+const firebaseConfig = {
+  apiKey: "AIzaSyD1k097Xs7kJ8XjTbBeqhMUx6-uQ4LP34w",
+  authDomain: "mimaletanic.firebaseapp.com",
+  projectId: "mimaletanic",
+  storageBucket: "mimaletanic.firebasestorage.app",
+  messagingSenderId: "301819810624",
+  appId: "1:301819810624:web:4c4339158c52a7583c60a5"
+};
 // =========================================================================
 
-(()=>{
-  const $=x=>document.getElementById(x);
-  
-  $('btnDonar').href = LINK_DONACION_POKET;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-  function enviarAGoogleSheets(tipo, detalle) {
-    if (!detalle || !URL_GOOGLE_SHEETS.startsWith('http')) return;
-    fetch(URL_GOOGLE_SHEETS, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tipo: tipo, detalle: detalle.trim() })
-    }).catch(e => console.warn('Error enviando registro:', e));
+const $ = x => document.getElementById(x);
+$('btnDonar').href = LINK_DONACION_POKET;
+
+let currentUser = null;
+let authMode = 'login'; // 'login' o 'register'
+let syncTimeout = null;
+
+// --- IDENTIFICADOR ANÓNIMO DE VISITANTE (LOCAL) ---
+function obtenerIdVisitante() {
+  let vid = localStorage.getItem('mimaleta_vid');
+  let esNuevo = false;
+  if (!vid) {
+    vid = 'V-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    localStorage.setItem('mimaleta_vid', vid);
+    esNuevo = true;
   }
+  return { vid, esNuevo };
+}
 
-  // --- DETECCIÓN Y REGISTRO DE MÉTRICAS NO INVASIVAS AL VISITAR ---
-  function obtenerMetricasDispositivo() {
-    const ua = navigator.userAgent || '';
-    let dispositivo = 'Computadora';
-    if (/iPad|Tablet/i.test(ua)) dispositivo = 'Tablet';
-    else if (/Mobile|Android|iPhone|iPod/i.test(ua)) dispositivo = 'Móvil';
+function detectarDatosTecnicos() {
+  const ua = navigator.userAgent || '';
+  let dispositivo = 'Computadora';
+  if (/Tablet|iPad/i.test(ua)) dispositivo = 'Tablet';
+  else if (/Mobi|Android|iPhone|iPod/i.test(ua)) dispositivo = 'Móvil';
 
-    let so = 'Otro SO';
-    if (/Android/i.test(ua)) {
-      const m = ua.match(/Android\s([0-9.]+)/);
-      so = m ? 'Android ' + m[1] : 'Android';
-    } else if (/iPhone|iPad|iPod/i.test(ua)) {
-      const m = ua.match(/OS\s([0-9_]+)/);
-      so = m ? 'iOS ' + m[1].replace(/_/g, '.') : 'iOS';
-    } else if (/Windows NT 10\.0/i.test(ua)) so = 'Windows 10/11';
-    else if (/Windows/i.test(ua)) so = 'Windows';
-    else if (/Mac OS X/i.test(ua)) so = 'macOS';
-    else if (/Linux/i.test(ua)) so = 'Linux';
+  let os = 'Otro SO';
+  if (/Android/i.test(ua)) {
+    const m = ua.match(/Android\s([0-9.]+)/);
+    os = 'Android' + (m ? ' ' + m[1] : '');
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    const m = ua.match(/OS\s([0-9_]+)/);
+    os = 'iOS' + (m ? ' ' + m[1].replace(/_/g, '.') : '');
+  } else if (/Windows NT 10.0/i.test(ua)) os = 'Windows 10/11';
+  else if (/Windows/i.test(ua)) os = 'Windows';
+  else if (/Mac OS X/i.test(ua)) os = 'macOS';
+  else if (/Linux/i.test(ua)) os = 'Linux';
 
-    let nav = 'Navegador';
-    if (/Edg\//i.test(ua)) nav = 'Edge';
-    else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) nav = 'Opera';
-    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) nav = 'Chrome';
-    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) nav = 'Safari';
-    else if (/Firefox\//i.test(ua)) nav = 'Firefox';
+  let nav = 'Otro navegador';
+  if (/Edg\//i.test(ua)) nav = 'Edge';
+  else if (/OPR\/|Opera/i.test(ua)) nav = 'Opera';
+  else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) nav = 'Chrome';
+  else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) nav = 'Safari';
+  else if (/Firefox\//i.test(ua)) nav = 'Firefox';
 
-    const pantalla = window.screen ? `${window.screen.width}x${window.screen.height}` : 'N/D';
-    const idioma = navigator.language || 'N/D';
-    const zona = Intl.DateTimeFormat().resolvedOptions().timeZone || 'N/D';
-    const origen = document.referrer ? document.referrer : 'Acceso directo / Link';
-    
-    // Identificador anónimo local del navegador para saber si es visita nueva o recurrente
-    let vid = localStorage.getItem('mimaleta_vid');
-    let esRecurrente = 'Recurrente';
-    if (!vid) {
-      vid = 'V-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      try { localStorage.setItem('mimaleta_vid', vid); } catch(e){}
-      esRecurrente = 'Nuevo';
-    }
+  const pantalla = window.screen ? `${window.screen.width}x${window.screen.height}` : 'N/D';
+  const idioma = navigator.language || 'N/D';
+  return `${dispositivo} | ${os} | ${nav} | Pantalla: ${pantalla} | Idioma: ${idioma}`;
+}
 
-    return `[${vid} - ${esRecurrente}] ${dispositivo} | ${so} | ${nav} | Pantalla: ${pantalla} | Idioma: ${idioma} | Zona: ${zona} | Origen: ${origen}`;
-  }
+function esBot() {
+  const ua = navigator.userAgent || '';
+  return /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|headless/i.test(ua);
+}
 
-  // Registrar visita una vez por sesión de pestaña (evita duplicar si solo recarga rápido)
-  try {
-    if (!sessionStorage.getItem('mimaleta_visit_logged')) {
-      enviarAGoogleSheets('Visita', obtenerMetricasDispositivo());
-      sessionStorage.setItem('mimaleta_visit_logged', '1');
-    }
-  } catch (e) {
-    enviarAGoogleSheets('Visita', obtenerMetricasDispositivo());
-  }
+function enviarAGoogleSheets(tipo, detalle) {
+  if (!detalle || !URL_GOOGLE_SHEETS.startsWith('http')) return;
+  const { vid } = obtenerIdVisitante();
+  const tagUsuario = currentUser ? `${vid} | Cuenta` : vid;
+  fetch(URL_GOOGLE_SHEETS, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tipo: tipo, detalle: `[${tagUsuario}] ${detalle.trim()}` })
+  }).catch(() => {});
+}
 
-  // --- LÓGICA DE SUGERENCIAS ---
-  $('btnAbrirSugerencia').onclick = () => {
-    $('cajaSugerencia').classList.remove('hide');
-    $('textoSugerencia').focus();
-  };
-  $('btnCancelarSugerencia').onclick = () => {
-    $('cajaSugerencia').classList.add('hide');
-    $('estadoSugerencia').textContent = '';
-  };
-  $('btnEnviarSugerencia').onclick = () => {
-    const txt = $('textoSugerencia').value.trim();
-    if (!txt) return;
-    const perfilActual = $('profile').value || 'Mi perfil';
-    enviarAGoogleSheets('Sugerencia', txt + ' (Perfil: ' + perfilActual + ')');
-    $('textoSugerencia').value = '';
-    $('estadoSugerencia').textContent = '✅ ¡Gracias! Tu sugerencia se envió correctamente.';
-    setTimeout(() => {
-      $('cajaSugerencia').classList.add('hide');
-      $('estadoSugerencia').textContent = '';
-    }, 2200);
-  };
+// Registrar visita única por sesión (ignorando bots)
+if (!esBot() && !sessionStorage.getItem('mimaleta_visita_reg')) {
+  sessionStorage.setItem('mimaleta_visita_reg', '1');
+  const { vid, esNuevo } = obtenerIdVisitante();
+  const estado = esNuevo ? 'Nuevo' : 'Recurrente';
+  fetch(URL_GOOGLE_SHEETS, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tipo: 'Visita', detalle: `[${vid} - ${estado}] ${detectarDatosTecnicos()}` })
+  }).catch(() => {});
+}
 
-  const groups={ropa:['Camisetas','Pantalones','Ropa interior','Calcetines','Pijama','Zapatos casuales','Chinelas'],higiene:['Champú','Jabón','Cepillo dental','Pasta dental','Desodorante','Toalla'],tecnologia:['Cargador de celular','Audífonos','Computadora portátil'],salud:['Alcohol en gel','Jabón de manos','Medicamentos personales','Documentos médicos'],hogar:['Sábanas','Almohada','Utensilios de cocina','Ropa de cama'],carpinteria:['Taladro','Router / fresadora','Nivel','Martillo','Sierra circular','Caladora','Lijadora','Serrucho','Destornilladores','Cinta métrica','Escuadra','Brocas','Clavos','Tornillos','Tarugos','Bisagras','Pegamento para madera','Lijas','Lentes protectores','Mascarilla para polvo']};
-  const templates={vacaciones:['ropa','higiene','tecnologia'],trabajo:['ropa','higiene','tecnologia'],hospital:['ropa','higiene','salud'],mudanza:['ropa','higiene','hogar'],personalizado:[],carpintero:[]};
-  const extras={playa:['Traje de baño','Protector solar','Toalla de playa','Chinelas'],formal:['Camisa formal','Pantalón formal','Zapatos formales','Cinturón'],excursion:['Mochila','Botella de agua','Gorra'],frio:['Abrigo','Ropa térmica'],internacional:['Pasaporte','Adaptador de corriente']};
-  
-  let state;
-  try{state=JSON.parse(localStorage.getItem('mimaleta_web_1'))}catch(e){}
-  if(!state||!Array.isArray(state.lists)||!Array.isArray(state.profiles))state={profiles:['Mi perfil'],lists:[],selected:null};
-  
-  let chosen=new Set();
-  const save=()=>{try{localStorage.setItem('mimaleta_web_1',JSON.stringify(state))}catch(e){console.warn('Guardado no disponible',e)}};
-  const current=()=>state.lists.find(x=>x.id===state.selected);
-  const node=(tag,text)=>{let n=document.createElement(tag);n.textContent=text;return n};
-  const button=(text,fn,cls)=>{let b=node('button',text);if(cls)b.className=cls;b.type='button';b.onclick=fn;return b};
-  
-  function mostrarAvisoCustom(msg) {
-    const box = $('avisoCustom');
-    box.textContent = msg;
-    box.classList.remove('hide');
-    setTimeout(() => box.classList.add('hide'), 3500);
-  }
+// --- DATOS Y ESTADO DE LA APLICACIÓN ---
+const groups={ropa:['Camisetas','Pantalones','Ropa interior','Calcetines','Pijama','Zapatos casuales','Chinelas'],higiene:['Champú','Jabón','Cepillo dental','Pasta dental','Desodorante','Toalla'],tecnologia:['Cargador de celular','Audífonos','Computadora portátil'],salud:['Alcohol en gel','Jabón de manos','Medicamentos personales','Documentos médicos'],hogar:['Sábanas','Almohada','Utensilios de cocina','Ropa de cama'],carpinteria:['Taladro','Router / fresadora','Nivel','Martillo','Sierra circular','Caladora','Lijadora','Serrucho','Destornilladores','Cinta métrica','Escuadra','Brocas','Clavos','Tornillos','Tarugos','Bisagras','Pegamento para madera','Lijas','Lentes protectores','Mascarilla para polvo']};
+const templates={vacaciones:['ropa','higiene','tecnologia'],trabajo:['ropa','higiene','tecnologia'],hospital:['ropa','higiene','salud'],mudanza:['ropa','higiene','hogar'],personalizado:[],carpintero:[]};
+const extras={playa:['Traje de baño','Protector solar','Toalla de playa','Chinelas'],formal:['Camisa formal','Pantalón formal','Zapatos formales','Cinturón'],excursion:['Mochila','Botella de agua','Gorra'],frio:['Abrigo','Ropa térmica'],internacional:['Pasaporte','Adaptador de corriente']};
 
-  function updateType(){
-    $('questions').classList.toggle('hide',['carpintero','personalizado'].includes($('type').value));
-    $('extras').replaceChildren();
-    Object.entries({playa:'🏖️ Playa',formal:'👔 Evento formal',excursion:'🥾 Excursión',frio:'🧥 Frío',internacional:'✈️ Internacional'}).forEach(([key,label])=>
-      $('extras').append(button(label,()=>{chosen.has(key)?chosen.delete(key):chosen.add(key);updateType()},chosen.has(key)?'on':''))
-    );
-  }
-  
-  function add(l,name,qty=1,custom=false){
-    if(l.items.some(i=>i.name.toLowerCase()===name.toLowerCase()))return;
-    l.items.push({name,qty,custom,done:false});
-  }
-  
-  function amount(name,d,lav){
-    if(['Camisetas','Calcetines'].includes(name))return lav?Math.min(d,4):d;
-    if(name==='Ropa interior')return(lav?Math.min(d,4):d)+1;
-    if(name==='Pantalones')return Math.ceil((lav?Math.min(d,5):d)/3);
-    if(name==='Pijama')return Math.ceil(d/4);
-    if(name==='Traje de baño')return 2;
-    return 1;
-  }
-  
-  function generate(blank){
-    let type=$('type').value,d=Math.max(1,Math.min(365,Number.parseInt($('days').value)||1));
-    if(type==='personalizado'){
-      let existing=state.lists.find(l=>l.type==='personalizado');
-      if(existing){
-        state.selected=existing.id;save();render();
-        $('notice').textContent='ℹ️ Ya tenés una lista Personalizado abierta abajo.';
-        $('listCard').scrollIntoView({behavior:'smooth'});
-        return;
+let state;
+try { state = JSON.parse(localStorage.getItem('mimaleta_web_1')); } catch(e) {}
+if (!state || !Array.isArray(state.lists) || !Array.isArray(state.profiles)) {
+  state = { profiles: ['Mi perfil'], lists: [], selected: null };
+}
+
+let chosen = new Set();
+
+function save() {
+  try { localStorage.setItem('mimaleta_web_1', JSON.stringify(state)); } catch(e) {}
+  // Si el usuario tiene sesión iniciada, sincronizar con Firestore (con pequeño retraso para agrupar cambios rápidos)
+  if (currentUser) {
+    clearTimeout(syncTimeout);
+    syncTimeout = setTimeout(async () => {
+      try {
+        await setDoc(doc(db, 'usuarios', currentUser.uid), {
+          profiles: state.profiles,
+          lists: state.lists,
+          selected: state.selected,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (err) {
+        console.warn('Error sincronizando nube:', err);
       }
-    }
-    let perfilElegido = $('profile').value;
-    let l={id:String(Date.now())+Math.random(),type,days:d,profile:perfilElegido,items:[]};
-    if(!blank){
-      templates[type].forEach(g=>groups[g].forEach(n=>add(l,n,amount(n,d,$('laundry').value==='si'))));
-      if(!['carpintero','personalizado'].includes(type))chosen.forEach(e=>extras[e].forEach(n=>add(l,n,amount(n,d,false))));
-    }
-    state.lists.unshift(l);state.selected=l.id;save();render();
-    
-    // Registrar creación de lista en métricas
-    const vid = localStorage.getItem('mimaleta_vid') || 'N/D';
-    enviarAGoogleSheets('Lista creada', `[${vid}] Tipo: ${type} (${blank ? 'Vacía' : d + ' días'}) | Perfil: ${perfilElegido}`);
-    
-    $('notice').textContent='✅ Lista generada. Bajá para revisar tus artículos.';
-    $('listCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }, 600);
   }
-  
-  function render(){
-    let profile=$('profile').value;
-    $('profile').replaceChildren();
-    state.profiles.forEach(p=>{let o=node('option',p);o.value=p;$('profile').append(o)});
-    if(state.profiles.includes(profile))$('profile').value=profile;
-    
-    $('lists').replaceChildren();
-    state.lists.forEach(l=>{let o=node('option',l.type+' · '+l.profile);o.value=l.id;$('lists').append(o)});
-    if(!current()&&state.lists.length)state.selected=state.lists[0].id;
-    $('lists').value=state.selected||'';
-    
-    let l=current();
-    $('listCard').classList.toggle('hide',!l);
-    $('removeList').disabled=!l;
-    $('addCustom').disabled=!l;
-    if(!l){
-      $('catalog').replaceChildren();
-      $('limit').textContent='Creá una lista para empezar.';
-      return;
-    }
-    
-    let done=l.items.filter(i=>i.done).length;
-    $('title').textContent='🧳 '+l.type[0].toUpperCase()+l.type.slice(1);
-    $('info').textContent=l.profile+' · '+(l.type==='carpintero'||l.type==='personalizado'?'Lista manual':l.days+' días');
-    $('progressText').textContent=done+' de '+l.items.length+' preparados';
-    $('bar').style.width=(l.items.length?100*done/l.items.length:0)+'%';
-    $('doneNum').textContent=done;
-    
-    $('pending').replaceChildren();
-    $('done').replaceChildren();
-    l.items.forEach(i=>{
-      let row=node('div','');row.className='row';
-      row.append(node('span',i.name));
-      if(!i.done){
-        let minus=button('−',()=>{i.qty=Math.max(1,i.qty-1);save();render()},'sub');
-        minus.disabled=i.qty===1;
-        row.append(minus,node('span',String(i.qty)),button('+',()=>{i.qty=Math.min(999,i.qty+1);save();render()},'sub'));
-      }else row.append(node('span','×'+i.qty));
-      row.append(button(i.done?'↩':'✓',()=>{i.done=!i.done;save();render()},i.done?'sub':''));
-      if(i.custom)row.append(button('×',()=>{l.items=l.items.filter(x=>x!==i);save();render()},'danger'));
-      $(i.done?'done':'pending').append(row);
-    });
-    if(!$('pending').children.length)$('pending').append(node('p','¡Todo preparado!'));
-    $('limit').textContent=l.items.filter(i=>i.custom).length+' / '+(l.type==='carpintero'?20:10)+' artículos propios';
-    renderCatalog();
-  }
-  
-  function renderCatalog(){
-    let l=current(),box=$('catalog');box.replaceChildren();
-    if(!l)return;
-    let pool=l.type==='carpintero'?groups.carpinteria:[...Object.entries(groups).filter(([g])=>g!=='carpinteria').flatMap(([,a])=>a),...Object.values(extras).flat()];
-    [...new Set(pool)].filter(n=>n.toLowerCase().includes($('search').value.trim().toLowerCase())&&!l.items.some(i=>i.name===n)).slice(0,35).forEach(n=>{
-      let row=node('div','');row.className='row';
-      row.append(node('span',n),button('+ Agregar',()=>{add(l,n);save();render()},'sub'));
-      box.append(row);
-    });
-  }
-  
-  $('type').onchange=()=>{chosen.clear();updateType()};
-  $('create').onclick=()=>generate(false);
-  $('blank').onclick=()=>generate(true);
-  $('lists').onchange=e=>{state.selected=e.target.value;save();render()};
-  $('search').oninput=renderCatalog;
+}
 
-  // --- PANEL INTEGRADO PARA CREAR PERFIL ---
-  $('newProfile').onclick = () => {
-    $('panelPerfil').classList.remove('hide');
-    $('errorPerfil').textContent = '';
-    $('nombreNuevoPerfil').value = '';
-    $('nombreNuevoPerfil').focus();
-  };
-  $('cancelarPerfil').onclick = () => {
-    $('panelPerfil').classList.add('hide');
-    $('errorPerfil').textContent = '';
-  };
-  $('guardarPerfil').onclick = () => {
-    let p = $('nombreNuevoPerfil').value.trim().slice(0, 40);
-    if (!p) {
-      $('errorPerfil').textContent = 'Escribí un nombre para el perfil.';
+// --- AUTENTICACIÓN Y SINCRONIZACIÓN FIREBASE ---
+function mostrarMsgAuth(texto, tipo = 'warn') {
+  const box = $('authMsg');
+  box.textContent = texto;
+  box.className = `alert-inline alert-${tipo}`;
+  box.classList.remove('hide');
+}
+
+$('btnToggleAuth').onclick = () => {
+  $('authCard').classList.toggle('hide');
+  $('authMsg').classList.add('hide');
+};
+$('btnCloseAuth').onclick = () => $('authCard').classList.add('hide');
+
+$('tabLogin').onclick = () => {
+  authMode = 'login';
+  $('tabLogin').classList.add('active');
+  $('tabRegister').classList.remove('active');
+  $('btnSubmitAuth').textContent = 'Entrar a mi cuenta';
+  $('btnResetPass').classList.remove('hide');
+  $('authMsg').classList.add('hide');
+};
+
+$('tabRegister').onclick = () => {
+  authMode = 'register';
+  $('tabRegister').classList.add('active');
+  $('tabLogin').classList.remove('active');
+  $('btnSubmitAuth').textContent = 'Crear cuenta y sincronizar';
+  $('btnResetPass').classList.add('hide');
+  $('authMsg').classList.add('hide');
+};
+
+$('btnSubmitAuth').onclick = async () => {
+  const email = $('authEmail').value.trim();
+  const pass = $('authPass').value;
+  if (!email || !pass) {
+    mostrarMsgAuth('Por favor escribí tu correo y contraseña.', 'warn');
+    return;
+  }
+  if (pass.length < 6) {
+    mostrarMsgAuth('La contraseña debe tener al menos 6 caracteres.', 'warn');
+    return;
+  }
+
+  $('btnSubmitAuth').disabled = true;
+  mostrarMsgAuth('Conectando...', 'ok');
+
+  try {
+    if (authMode === 'register') {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      // Subir inmediatamente las listas que el usuario ya tenía creadas como invitado
+      await setDoc(doc(db, 'usuarios', cred.user.uid), {
+        profiles: state.profiles,
+        lists: state.lists,
+        selected: state.selected,
+        updatedAt: new Date().toISOString()
+      });
+      mostrarMsgAuth('¡Cuenta creada y listas guardadas en la nube!', 'ok');
+      setTimeout(() => $('authCard').classList.add('hide'), 1400);
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+      mostrarMsgAuth('¡Sesión iniciada! Cargando tus listas...', 'ok');
+      setTimeout(() => $('authCard').classList.add('hide'), 1000);
+    }
+  } catch (err) {
+    let msg = 'No se pudo completar la acción. Verificá tus datos.';
+    if (err.code === 'auth/email-already-in-use') msg = 'Ese correo ya tiene una cuenta. Cambiá a la pestaña "Iniciar sesión".';
+    else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'Correo o contraseña incorrectos.';
+    else if (err.code === 'auth/invalid-email') msg = 'El formato del correo electrónico no es válido.';
+    mostrarMsgAuth(msg, 'err');
+  } finally {
+    $('btnSubmitAuth').disabled = false;
+  }
+};
+
+$('btnResetPass').onclick = async () => {
+  const email = $('authEmail').value.trim();
+  if (!email) {
+    mostrarMsgAuth('Escribí tu correo electrónico arriba para enviarte el enlace de recuperación.', 'warn');
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    mostrarMsgAuth('Te enviamos un correo para restablecer tu contraseña (revisá Spam si no aparece).', 'ok');
+  } catch (err) {
+    mostrarMsgAuth('No se pudo enviar el correo. Verificá que esté bien escrito.', 'err');
+  }
+};
+
+$('btnLogout').onclick = async () => {
+  await signOut(auth);
+  state = { profiles: ['Mi perfil'], lists: [], selected: null };
+  localStorage.removeItem('mimaleta_web_1');
+  render();
+};
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (user) {
+    $('authStatus').textContent = `☁️ Sincronizado: ${user.email}`;
+    $('btnToggleAuth').classList.add('hide');
+    $('btnLogout').classList.remove('hide');
+
+    // Descargar datos desde Firestore
+    try {
+      const snap = await getDoc(doc(db, 'usuarios', user.uid));
+      if (snap.exists()) {
+        const cloud = snap.data();
+        if (Array.isArray(cloud.profiles) && cloud.profiles.length) state.profiles = cloud.profiles;
+        if (Array.isArray(cloud.lists)) state.lists = cloud.lists;
+        state.selected = cloud.selected || (state.lists[0]?.id || null);
+        localStorage.setItem('mimaleta_web_1', JSON.stringify(state));
+        render();
+      } else if (state.lists.length > 0) {
+        // Si no había documento en nube pero sí datos locales, subirlos
+        await setDoc(doc(db, 'usuarios', user.uid), {
+          profiles: state.profiles,
+          lists: state.lists,
+          selected: state.selected,
+          updatedAt: new Date().toISOString()
+        });
+      }
+    } catch (e) {
+      console.warn('Error leyendo datos de la nube:', e);
+    }
+  } else {
+    $('authStatus').textContent = '👤 Modo Invitado (guardado en este dispositivo)';
+    $('btnToggleAuth').classList.remove('hide');
+    $('btnLogout').classList.add('hide');
+  }
+});
+
+// --- FUNCIONES DE UI Y LISTAS ---
+const current = () => state.lists.find(x => x.id === state.selected);
+const node = (tag, text) => { let n = document.createElement(tag); n.textContent = text; return n; };
+const button = (text, fn, cls) => { let b = node('button', text); if (cls) b.className = cls; b.type = 'button'; b.onclick = fn; return b; };
+
+function mostrarAlertaArticulo(texto) {
+  const box = $('customAlert');
+  box.textContent = texto;
+  box.classList.remove('hide');
+  setTimeout(() => box.classList.add('hide'), 3500);
+}
+
+// Sugerencias
+$('btnAbrirSugerencia').onclick = () => { $('cajaSugerencia').classList.remove('hide'); $('textoSugerencia').focus(); };
+$('btnCancelarSugerencia').onclick = () => { $('cajaSugerencia').classList.add('hide'); $('estadoSugerencia').textContent = ''; };
+$('btnEnviarSugerencia').onclick = () => {
+  const txt = $('textoSugerencia').value.trim();
+  if (!txt) return;
+  const perfilActual = $('profile').value || 'Sin perfil';
+  enviarAGoogleSheets('Sugerencia', `${txt} | Perfil: ${perfilActual}`);
+  $('textoSugerencia').value = '';
+  $('estadoSugerencia').textContent = '✅ ¡Gracias! Tu sugerencia se envió correctamente.';
+  setTimeout(() => { $('cajaSugerencia').classList.add('hide'); $('estadoSugerencia').textContent = ''; }, 2200);
+};
+
+// Nuevo perfil (panel integrado)
+$('btnOpenProfile').onclick = () => {
+  $('boxNewProfile').classList.remove('hide');
+  $('msgProfile').textContent = '';
+  $('inputProfileName').value = '';
+  $('inputProfileName').focus();
+};
+$('btnCancelProfile').onclick = () => $('boxNewProfile').classList.add('hide');
+$('btnSaveProfile').onclick = () => {
+  let p = $('inputProfileName').value.trim().slice(0, 40);
+  if (!p) { $('msgProfile').textContent = 'Escribí un nombre para el perfil.'; return; }
+  if (state.profiles.some(x => x.toLowerCase() === p.toLowerCase())) {
+    $('msgProfile').textContent = 'Ese perfil ya existe.'; return;
+  }
+  state.profiles.push(p);
+  save();
+  render();
+  $('profile').value = p;
+  $('boxNewProfile').classList.add('hide');
+  enviarAGoogleSheets('Nuevo perfil', `Perfil creado: ${p}`);
+};
+
+function updateType() {
+  $('questions').classList.toggle('hide', ['carpintero', 'personalizado'].includes($('type').value));
+  $('extras').replaceChildren();
+  Object.entries({ playa: '🏖️ Playa', formal: '👔 Evento formal', excursion: '🥾 Excursión', frio: '🧥 Frío', internacional: '✈️ Internacional' }).forEach(([key, label]) =>
+    $('extras').append(button(label, () => { chosen.has(key) ? chosen.delete(key) : chosen.add(key); updateType(); }, chosen.has(key) ? 'on' : ''))
+  );
+}
+
+function add(l, name, qty = 1, custom = false) {
+  if (l.items.some(i => i.name.toLowerCase() === name.toLowerCase())) return;
+  l.items.push({ name, qty, custom, done: false });
+}
+
+function amount(name, d, lav) {
+  if (['Camisetas', 'Calcetines'].includes(name)) return lav ? Math.min(d, 4) : d;
+  if (name === 'Ropa interior') return (lav ? Math.min(d, 4) : d) + 1;
+  if (name === 'Pantalones') return Math.ceil((lav ? Math.min(d, 5) : d) / 3);
+  if (name === 'Pijama') return Math.ceil(d / 4);
+  if (name === 'Traje de baño') return 2;
+  return 1;
+}
+
+function generate(blank) {
+  let type = $('type').value;
+  let d = Math.max(1, Math.min(365, Number.parseInt($('days').value) || 1));
+  if (type === 'personalizado') {
+    let existing = state.lists.find(l => l.type === 'personalizado');
+    if (existing) {
+      state.selected = existing.id; save(); render();
+      $('notice').textContent = 'ℹ️ Ya tenés una lista Personalizado activa; te la mostramos abajo.';
+      $('listCard').scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (state.profiles.some(x => x.toLowerCase() === p.toLowerCase())) {
-      $('errorPerfil').textContent = 'Ese perfil ya existe.';
-      return;
-    }
-    state.profiles.push(p);
+  }
+  let perfilSeleccionado = $('profile').value;
+  let l = { id: String(Date.now()) + Math.random(), type, days: d, profile: perfilSeleccionado, items: [] };
+  if (!blank) {
+    templates[type].forEach(g => groups[g].forEach(n => add(l, n, amount(n, d, $('laundry').value === 'si'))));
+    if (!['carpintero', 'personalizado'].includes(type)) chosen.forEach(e => extras[e].forEach(n => add(l, n, amount(n, d, false))));
+  }
+  state.lists.unshift(l);
+  state.selected = l.id;
+  save();
+  render();
+  $('notice').textContent = '✅ Lista generada. Bajá para revisar tus artículos.';
+  $('listCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  enviarAGoogleSheets('Lista creada', `Tipo: ${type} (${blank ? 'Vacía' : d + ' días'}) | Perfil: ${perfilSeleccionado}`);
+}
+
+function render() {
+  let profile = $('profile').value;
+  $('profile').replaceChildren();
+  state.profiles.forEach(p => { let o = node('option', p); o.value = p; $('profile').append(o); });
+  if (state.profiles.includes(profile)) $('profile').value = profile;
+
+  $('lists').replaceChildren();
+  state.lists.forEach(l => { let o = node('option', l.type + ' · ' + l.profile); o.value = l.id; $('lists').append(o); });
+  if (!current() && state.lists.length) state.selected = state.lists[0].id;
+  $('lists').value = state.selected || '';
+
+  let l = current();
+  $('listCard').classList.toggle('hide', !l);
+  $('removeList').disabled = !l;
+  $('addCustom').disabled = !l;
+  if (!l) {
+    $('catalog').replaceChildren();
+    $('limit').textContent = 'Creá una lista para empezar.';
+    return;
+  }
+
+  let done = l.items.filter(i => i.done).length;
+  $('title').textContent = '🧳 ' + l.type[0].toUpperCase() + l.type.slice(1);
+  $('info').textContent = l.profile + ' · ' + (l.type === 'carpintero' || l.type === 'personalizado' ? 'Lista manual' : l.days + ' días');
+  $('progressText').textContent = done + ' de ' + l.items.length + ' preparados';
+  $('bar').style.width = (l.items.length ? 100 * done / l.items.length : 0) + '%';
+  $('doneNum').textContent = done;
+
+  $('pending').replaceChildren();
+  $('done').replaceChildren();
+  l.items.forEach(i => {
+    let row = node('div', ''); row.className = 'row';
+    row.append(node('span', i.name));
+    if (!i.done) {
+      let minus = button('−', () => { i.qty = Math.max(1, i.qty - 1); save(); render(); }, 'sub');
+      minus.disabled = i.qty === 1;
+      row.append(minus, node('span', String(i.qty)), button('+', () => { i.qty = Math.min(999, i.qty + 1); save(); render(); }, 'sub'));
+    } else row.append(node('span', '×' + i.qty));
+    row.append(button(i.done ? '↩' : '✓', () => { i.done = !i.done; save(); render(); }, i.done ? 'sub' : ''));
+    if (i.custom) row.append(button('×', () => { l.items = l.items.filter(x => x !== i); save(); render(); }, 'danger'));
+    $(i.done ? 'done' : 'pending').append(row);
+  });
+  if (!$('pending').children.length) $('pending').append(node('p', '¡Todo preparado!'));
+  $('limit').textContent = l.items.filter(i => i.custom).length + ' / ' + (l.type === 'carpintero' ? 20 : 10) + ' artículos propios';
+  renderCatalog();
+}
+
+function renderCatalog() {
+  let l = current(), box = $('catalog'); box.replaceChildren();
+  if (!l) return;
+  let pool = l.type === 'carpintero' ? groups.carpinteria : [...Object.entries(groups).filter(([g]) => g !== 'carpinteria').flatMap(([, a]) => a), ...Object.values(extras).flat()];
+  [...new Set(pool)].filter(n => n.toLowerCase().includes($('search').value.trim().toLowerCase()) && !l.items.some(i => i.name === n)).slice(0, 35).forEach(n => {
+    let row = node('div', ''); row.className = 'row';
+    row.append(node('span', n), button('+ Agregar', () => { add(l, n); save(); render(); }, 'sub'));
+    box.append(row);
+  });
+}
+
+$('type').onchange = () => { chosen.clear(); updateType(); };
+$('create').onclick = () => generate(false);
+$('blank').onclick = () => generate(true);
+$('lists').onchange = e => { state.selected = e.target.value; save(); render(); $('boxConfirmDelete').classList.add('hide'); };
+$('search').oninput = renderCatalog;
+
+$('addCustom').onclick = () => {
+  let l = current(); if (!l) return;
+  let name = $('custom').value.trim(); if (!name) return;
+  if (l.items.filter(i => i.custom).length >= (l.type === 'carpintero' ? 20 : 10)) {
+    mostrarAlertaArticulo('Llegaste al límite de artículos propios para esta lista.');
+    return;
+  }
+  if (l.items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+    mostrarAlertaArticulo('Ese artículo ya existe en esta lista.');
+    return;
+  }
+  add(l, name, 1, true);
+  // Formato limpio: primero el nombre del artículo para facilitar conteo en Excel
+  enviarAGoogleSheets('Artículo propio', `${name} | Perfil: ${l.profile} | Lista: ${l.type}`);
+  $('custom').value = '';
+  save();
+  render();
+};
+
+$('removeList').onclick = () => {
+  if (!current()) return;
+  $('boxConfirmDelete').classList.remove('hide');
+};
+$('btnCancelDelete').onclick = () => $('boxConfirmDelete').classList.add('hide');
+$('btnConfirmDelete').onclick = () => {
+  let l = current();
+  if (l) {
+    state.lists = state.lists.filter(x => x.id !== l.id);
+    state.selected = state.lists[0]?.id || null;
     save();
     render();
-    $('profile').value = p;
-    $('panelPerfil').classList.add('hide');
-    $('notice').textContent = '✅ Perfil "' + p + '" creado y seleccionado.';
-    
-    const vid = localStorage.getItem('mimaleta_vid') || 'N/D';
-    enviarAGoogleSheets('Nuevo perfil', `[${vid}] Perfil creado: ` + p);
-  };
-  
-  // --- ARTÍCULO PROPIO CON AVISO INTEGRADO Y REGISTRO EN GOOGLE SHEETS ---
-  $('addCustom').onclick=()=>{
-    let l=current();if(!l)return;
-    let name=$('custom').value.trim();if(!name)return;
-    if(l.items.filter(i=>i.custom).length>=(l.type==='carpintero'?20:10)){
-      mostrarAvisoCustom('⚠️ Llegaste al límite de artículos propios para esta lista.');
-      return;
-    }
-    if(l.items.some(i=>i.name.toLowerCase()===name.toLowerCase())){
-      mostrarAvisoCustom('⚠️ Ese artículo ya está en tu lista.');
-      return;
-    }
-    add(l,name,1,true);
-    const vid = localStorage.getItem('mimaleta_vid') || 'N/D';
-    enviarAGoogleSheets('Artículo propio', `[${vid}] ${name} (Perfil: ${l.profile} | Lista: ${l.type})`);
-    $('custom').value='';
-    $('avisoCustom').classList.add('hide');
-    save();render();
-  };
-  
-  // --- CONFIRMACIÓN INTEGRADA PARA ELIMINAR LISTA ---
-  $('removeList').onclick=()=>{
-    if(!current()) return;
-    $('confirmEliminar').classList.remove('hide');
-  };
-  $('btnCancelarEliminar').onclick=()=>{
-    $('confirmEliminar').classList.add('hide');
-  };
-  $('btnConfirmarEliminar').onclick=()=>{
-    let l=current();
-    if(l){
-      state.lists=state.lists.filter(x=>x.id!==l.id);
-      state.selected=state.lists[0]?.id||null;
-      save();render();
-    }
-    $('confirmEliminar').classList.add('hide');
-  };
-  
-  updateType();render();
-})();
+  }
+  $('boxConfirmDelete').classList.add('hide');
+};
+
+updateType();
+render();
 </script>
 </body>
 </html>
